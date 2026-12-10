@@ -1,20 +1,18 @@
-require "language/node"
-
 class Orshot < Formula
-  desc "CLI for Orshot - Automated Image Generation"
-  homepage "https://orshot.com"
-  url "https://registry.npmjs.org/orshot-cli/-/orshot-cli-2.0.0.tgz"
-  sha256 "5575a5720f8f9c3b05cc546d6964ac7338aaf1378b4fae385bc592d940694eb2"
+  desc "Render Orshot image, PDF and video templates from the terminal or a coding agent"
+  homepage "https://orshot.com/docs/cli"
+  url "https://registry.npmjs.org/orshot-cli/-/orshot-cli-3.0.0.tgz"
+  sha256 "b9149613886f513c9f0884635b3150db5d3edaa0ff14297437b1e382b2aa71c9"
   license "MIT"
 
   depends_on "node"
 
   def install
-    system "npm", "install", *Language::Node.std_npm_install_args(libexec)
+    system "npm", "install", *std_npm_args
     bin.install_symlink Dir["#{libexec}/bin/*"]
   end
 
   test do
-    assert_match "Usage: orshot [options] [command]", shell_output("#{bin}/orshot --help")
+    assert_match version.to_s, shell_output("#{bin}/orshot --version")
   end
 end
